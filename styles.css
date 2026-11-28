@@ -1046,3 +1046,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .property-body .price{font-size:10px}
  .property-body .meta{font-size:9px}
 }
+
+
+/* Homepage reference v2: align desktop hero height with the approved 1280px reference */
+@media(min-width:1051px){
+  .hero,.hero-content{height:360px!important;min-height:360px!important}
+  .hero-media{background-position:center 48%!important;background-size:cover!important}
+  .hero-copy{max-width:500px!important}
+  .property-grid{gap:12px!important}
+  .property-img{height:88px!important}
+}
