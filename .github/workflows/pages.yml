@@ -89,7 +89,13 @@ jobs:
           must(admin.body.includes('data-document="sale_deed"') && admin.body.includes('data-document="ec"') && admin.body.includes('data-document="occupancy_certificate"'), 'Owner property records include private legal document links');
           must(admin.body.includes('id="headerEditProperties"') && admin.body.includes("openTab('properties')"), 'Direct Edit Properties navigation is deployed');
           must(admin.body.includes('function editProperty(id)') && admin.body.includes('loadPropertiesAdmin'), 'Property list and edit handler are deployed');
-          must(admin.body.includes('Within Budget') && admin.body.includes('Up to ₹30L Above Budget') && admin.body.includes('Best Location Match'), 'Buyer matching displays all three budget/location categories');
+          must(admin.body.includes('Within Budget') && admin.body.includes('Up to ₹40L Above Budget') && admin.body.includes('Best Location Match'), 'Buyer matching displays the current budget/location categories');
+          const ownerRequirement = await get('owner-registration.html');
+          must(ownerRequirement.body.includes('id="ownerForm"') && ownerRequirement.body.includes('name="name"') && ownerRequirement.body.includes('name="phone"') && ownerRequirement.body.includes('name="property_type"') && ownerRequirement.body.includes('name="locality"') && ownerRequirement.body.includes('name="expected_price"'), 'Public owner registration includes owner contact and property intake fields');
+          must(ownerRequirement.body.includes('/functions/v1/owner-property-submit') && ownerRequirement.body.includes('Submission does not automatically publish'), 'Owner form submits to the private intake Edge Function and remains review-only');
+          const ownerScripts = [...ownerRequirement.body.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]).filter(x => x.trim());
+          for (const script of ownerScripts) new Function(script);
+          must(ownerScripts.length > 0, 'Owner registration form JavaScript passes syntax validation');
           const buyerRequirement = await get('buyer-requirement.html');
           must(buyerRequirement.body.includes('id="buyerForm"') && buyerRequirement.body.includes('id="email"') && buyerRequirement.body.includes('id="bhk"') && buyerRequirement.body.includes('id="budget"') && buyerRequirement.body.includes('id="location"') && buyerRequirement.body.includes('id="locationPicker"') && buyerRequirement.body.includes('name="locationChoice"') && buyerRequirement.body.includes('name="extra"'), 'Public buyer requirement form includes personal, multi-location, BHK, budget and preference fields');
           must(buyerRequirement.body.includes('class="logo"') && buyerRequirement.body.includes('rj-logo-transparent.svg?v=20261124-transparent-logo-fix') && buyerRequirement.body.includes("url('hero-property.jpg?v=20261124-reference-hero')") && buyerRequirement.body.includes('.check-grid{display:grid!important') && buyerRequirement.body.includes('personal-fields') && buyerRequirement.body.includes('property-fields') && buyerRequirement.body.includes('Submit Requirements') && buyerRequirement.body.includes('Gated Community') && buyerRequirement.body.includes('Expert<br>Guidance'), 'Buyer form matches approved full-page three-section design with official branding and trust benefits');
@@ -173,6 +179,10 @@ jobs:
               must(await page.locator('#buyerForm button[type="submit"]').count() === 1, 'Buyer enquiry form renders');
               must(await page.locator('#sellerForm button[type="submit"]').count() === 1, 'Seller enquiry form renders');
               must(await page.locator('#propertyGrid .property-card').count() >= 4, 'Homepage featured properties shows all four published listings');
+              await page.goto(new URL('owner-registration.html', base).toString(), { waitUntil: 'networkidle', timeout: 60000 });
+              await page.locator('#ownerForm').waitFor();
+              must(await page.locator('#ownerForm input[name="name"]').count() === 1 && await page.locator('#ownerForm input[name="phone"]').count() === 1 && await page.locator('#ownerForm select[name="property_type"]').count() === 1 && await page.locator('#ownerForm input[name="locality"]').count() === 1, 'Public owner form renders on mobile without submitting a live record');
+              must(await page.locator('#ownerForm button[type="submit"]').count() === 1, 'Public owner form submit button renders');
               await page.goto(new URL('buyer-requirement.html', base).toString(), { waitUntil: 'networkidle', timeout: 60000 });
               await page.locator('#buyerForm').waitFor();
               const headerCheck = await page.locator('.hero').evaluate(el => ({ bg: getComputedStyle(el, '::before').backgroundImage, logo: (() => { const img = el.querySelector('.logo'); return { loaded: !!img && img.complete && img.naturalWidth > 0, width: img?.getBoundingClientRect().width || 0, opacity: img ? getComputedStyle(img).opacity : '0', blend: img ? getComputedStyle(img).mixBlendMode : 'normal' }; })() }));
