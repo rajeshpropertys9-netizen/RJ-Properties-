@@ -93,7 +93,7 @@ jobs:
           const ownerRequirement = await get('owner-registration.html');
           must(ownerRequirement.body.includes('id="ownerForm"') && ownerRequirement.body.includes('name="name"') && ownerRequirement.body.includes('name="phone"') && ownerRequirement.body.includes('name="property_type"') && ownerRequirement.body.includes('name="locality"') && ownerRequirement.body.includes('name="expected_price"'), 'Public owner registration includes owner contact and property intake fields');
           must(ownerRequirement.body.includes('/functions/v1/owner-property-submit') && ownerRequirement.body.includes('Submission does not automatically publish'), 'Owner form submits to the private intake Edge Function and remains review-only');
-          const ownerScripts = [...ownerRequirement.body.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]).filter(x => x.trim());
+          const ownerScripts = [...ownerRequirement.body.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(x => x.trim());
           for (const script of ownerScripts) new Function(script);
           must(ownerScripts.length > 0, 'Owner registration form JavaScript passes syntax validation');
           const buyerRequirement = await get('buyer-requirement.html');
@@ -199,7 +199,7 @@ jobs:
               for (const title of ['Avni Lake View Villas', 'Iris by Sriven', '4 BHK Duplex House', '4 BHK Triplex House']) {
                 must(await page.locator('#allGrid .property-card').filter({ hasText: title }).count() === 1, 'Explore Properties shows ' + title + ' exactly once');
               }
-              const listingKeys = await page.locator('#allGrid .property-card').evaluateAll(cards => cards.map(card => ['.badge','.price','.meta','.card-mini'].map(sel => card.querySelector(sel)?.textContent?.trim().toLowerCase().replace(/\\s+/g,' ') || '').join('|')));
+              const listingKeys = await page.locator('#allGrid .property-card').evaluateAll(cards => cards.map(card => ['.badge','.price','.meta','.card-mini'].map(sel => card.querySelector(sel)?.textContent?.trim().toLowerCase().replace(/\s+/g,' ') || '').join('|')));
               must(new Set(listingKeys).size === listingKeys.length, 'Public catalog does not show the same property twice under different titles');
               const avniCard = page.locator('#allGrid .property-card').filter({ hasText: 'Avni Lake View Villas' });
               must(await avniCard.count() === 1, 'Avni Lake View Villas appears exactly once in the public catalog');
