@@ -4,6 +4,8 @@ Use only these canonical links. Copy them; do not retype or recreate the hostnam
 
 - Main website: https://rajeshpropertys9-netizen.github.io/RJ-Properties-/
 - Buyer Requirement Form: https://rajeshpropertys9-netizen.github.io/RJ-Properties-/buyer-requirement.html
+- Owner Property Registration Form: https://rajeshpropertys9-netizen.github.io/RJ-Properties-/owner-registration.html
+- Builder Project Registration Form: https://rajeshpropertys9-netizen.github.io/RJ-Properties-/builder-registration.html
 
 Canonical GitHub repository: https://github.com/rajeshpropertys9-netizen/RJ-Properties-
 
