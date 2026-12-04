@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner Property Registration | RJ Properties</title>
+<meta name="description" content="Submit your property details privately to RJ Properties, Hyderabad.">
+<link rel="icon" href="rj-logo.jpg">
+<style>
+:root{--red:#9f101b;--gold:#b78418;--ink:#242424;--muted:#667085;--line:#e8e1d7;--cream:#fbf8f2}
+*{box-sizing:border-box}body{margin:0;background:#f6f2eb;color:var(--ink);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line)}.head{max-width:980px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{width:160px;max-height:70px;object-fit:contain}.wa{color:var(--red);font-weight:750;text-decoration:none}
+main{max-width:900px;margin:26px auto;padding:0 14px 42px}.intro{text-align:center;margin:0 auto 20px}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px}.intro h1{font-family:Georgia,serif;color:var(--red);font-size:clamp(28px,5vw,40px);margin:7px 0}.intro p{color:var(--muted);margin:0}
+form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,4vw,32px);box-shadow:0 10px 35px #3a29100b}.section{margin:0 0 28px}.section h2{font-size:17px;margin:0 0 15px;padding:0 0 9px;border-bottom:1px solid var(--line);color:var(--red)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 17px}.field{min-width:0}.full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}label em{color:var(--red);font-style:normal}input,select,textarea{width:100%;min-height:45px;border:1px solid #dcd6cd;border-radius:8px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b7843c1b}textarea{min-height:86px;resize:vertical}.hint{font-size:12px;color:var(--muted);margin-top:5px}.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.checks label{display:flex;align-items:center;gap:7px;font-weight:500;margin:0}.checks input{width:17px;min-height:17px;height:17px;accent-color:var(--red)}.submit{width:100%;border:0;border-radius:9px;padding:15px;background:var(--red);color:#fff;font-size:15px;font-weight:800;cursor:pointer}.submit:disabled{opacity:.65}.success,.error{display:none;padding:13px;border-radius:9px;margin:0 0 16px}.success{background:#edf7ef;color:#185b2a}.error{background:#fff0ef;color:#8d201b}.privacy{text-align:center;color:var(--muted);font-size:12px;margin:12px 0 0}.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.logo{width:128px}.wa{font-size:12px}main{margin-top:18px}.checks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="head"><a href="index.html"><img class="logo" src="rj-logo.jpg" alt="RJ Properties"></a><a class="wa" href="https://wa.me/918332847728">WhatsApp: +91 83328 47728</a></div></header>
+<main>
+<div class="intro"><div class="eyebrow">RJ PROPERTIES · HYDERABAD</div><h1>Owner Property Registration</h1><p>Share your property details with our advisor team. One form per property.</p></div>
+<form id="ownerForm">
+<div id="success" class="success" role="status" aria-live="polite"></div><div id="error" class="error" role="alert"></div>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<section class="section"><h2>01 · Owner / Contact Details</h2><div class="grid">
+<div class="field"><label>Full Name <em>*</em></label><input name="name" required maxlength="140" autocomplete="name" placeholder="Owner full name"></div>
+<div class="field"><label>Primary Mobile / Phone <em>*</em></label><input name="phone" required type="tel" maxlength="30" autocomplete="tel" placeholder="+91"></div>
+<div class="field"><label>Alternate Mobile</label><input name="alternate_phone" type="tel" maxlength="30"></div>
+<div class="field"><label>WhatsApp Number</label><input name="whatsapp_phone" type="tel" maxlength="30" placeholder="If different from primary"></div>
+<div class="field"><label>Email</label><input name="email" type="email" maxlength="180"></div>
+<div class="field"><label>Owner Type</label><select name="owner_type"><option value="individual">Individual</option><option value="joint">Joint Owners</option><option value="company">Company</option><option value="builder">Builder / Developer</option><option value="representative">Representative</option></select></div>
+<div class="field"><label>Your Relationship to Property</label><select name="relationship"><option value="owner">Owner</option><option value="seller">Seller</option><option value="builder">Builder</option><option value="representative">Representative</option></select></div>
+<div class="field"><label>Contact Person / Decision Maker</label><input name="contact_person" maxlength="140"></div>
+<div class="field"><label>Preferred Language</label><select name="preferred_language"><option value="">Select</option><option>Telugu</option><option>English</option><option>Hindi</option><option>Telugu + English</option><option>Hindi + English</option></select></div>
+<div class="field"><label>Preferred Contact Time</label><input name="preferred_contact_time" placeholder="e.g. 10 AM – 6 PM" maxlength="100"></div>
+<div class="field full"><label>Owner Address</label><textarea name="address" maxlength="600"></textarea></div>
+<div class="field"><label>City</label><input name="city" value="Hyderabad" maxlength="100"></div>
+<div class="field"><label>State</label><input name="state" value="Telangana" maxlength="100"></div>
+<div class="field"><label>PIN Code</label><input name="pincode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit PIN"></div>
+</div></section>
+<section class="section"><h2>02 · Property Details</h2><div class="grid">
+<div class="field"><label>Property Title</label><input name="title" maxlength="180" placeholder="e.g. East-facing villa in gated community"></div>
+<div class="field"><label>Property Type <em>*</em></label><select name="property_type" required><option value="">Select property type</option><option>Villa</option><option>Independent House</option><option>Flat / Apartment</option><option>Duplex</option><option>Triplex</option><option>Plot / Land</option><option>Commercial</option><option>Farm Land</option><option>Other</option></select></div>
+<div class="field"><label>Community / Project Name</label><input name="community_name" maxlength="180"></div>
+<div class="field"><label>Locality / Area <em>*</em></label><input name="locality" required maxlength="180" placeholder="e.g. Narsingi, Kokapet"></div>
+<div class="field full"><label>Full Property Address / Landmark</label><textarea name="full_address" maxlength="600"></textarea></div>
+<div class="field"><label>Survey / Plot Number</label><input name="survey_plot_number" maxlength="100"></div>
+<div class="field"><label>Flat / Villa Number, Block</label><input name="flat_villa_number" maxlength="100"></div>
+<div class="field"><label>Facing</label><select name="facing"><option value="">Select</option><option>East</option><option>West</option><option>North</option><option>South</option><option>North-East</option><option>North-West</option><option>South-East</option><option>South-West</option></select></div>
+<div class="field"><label>BHK</label><input name="bhk" placeholder="e.g. 3 BHK" maxlength="30"></div>
+<div class="field"><label>Bedrooms</label><input name="bedrooms" type="number" min="0" max="100"></div>
+<div class="field"><label>Bathrooms</label><input name="bathrooms" type="number" min="0" max="100"></div>
+<div class="field"><label>Plot / Land Area (Sq. Yds)</label><input name="land_area_sqyd" type="number" min="0" step="0.01"></div>
+<div class="field"><label>Built-up Area (Sq. Ft)</label><input name="built_up_area_sqft" type="number" min="0" step="0.01"></div>
+<div class="field"><label>Carpet Area (Sq. Ft)</label><input name="carpet_area_sqft" type="number" min="0" step="0.01"></div>
+<div class="field"><label>UDS</label><input name="uds" maxlength="80"></div>
+<div class="field"><label>Floor Number</label><input name="floor_number" maxlength="50"></div>
+<div class="field"><label>Total Floors</label><input name="total_floors" maxlength="50"></div>
+<div class="field"><label>Construction Age</label><input name="construction_age" placeholder="e.g. Brand new / 5 years" maxlength="80"></div>
+<div class="field"><label>Road Width</label><input name="road_width" placeholder="e.g. 30 feet" maxlength="80"></div>
+<div class="field"><label>Car Parking</label><input name="car_parking" placeholder="e.g. 2 covered" maxlength="100"></div>
+<div class="field"><label>Furnishing Status</label><select name="furnishing_status"><option value="">Select</option><option>Unfurnished</option><option>Semi-furnished</option><option>Fully furnished</option></select></div>
+<div class="field"><label>Property Condition</label><select name="property_condition"><option value="">Select</option><option>New</option><option>Excellent</option><option>Good</option><option>Needs Renovation</option></select></div>
+<div class="field"><label>Balconies</label><input name="balconies" type="number" min="0" max="100"></div>
+<div class="field"><label>Community Total Land Area</label><input name="community_total_land_area" maxlength="100" placeholder="e.g. 6.3 Acres"></div>
+<div class="field full"><label>Additional Rooms / Features</label><div class="checks">
+<label><input type="checkbox" name="pooja_room" value="yes"> Pooja Room</label>
+<label><input type="checkbox" name="servant_room" value="yes"> Servant Room</label>
+<label><input type="checkbox" name="storeroom" value="yes"> Store Room</label>
+</div></div>
+<div class="field full"><label>Amenities</label><div class="checks">
+<label><input type="checkbox" name="amenities" value="Clubhouse"> Clubhouse</label>
+<label><input type="checkbox" name="amenities" value="Swimming Pool"> Swimming Pool</label>
+<label><input type="checkbox" name="amenities" value="Gym"> Gym</label>
+<label><input type="checkbox" name="amenities" value="Lift"> Lift</label>
+<label><input type="checkbox" name="amenities" value="Generator"> Generator</label>
+<label><input type="checkbox" name="amenities" value="Security"> Security</label>
+<label><input type="checkbox" name="amenities" value="Park"> Park</label>
+<label><input type="checkbox" name="amenities" value="Children's Play Area"> Children's Play Area</label>
+<label><input type="checkbox" name="amenities" value="EV Charging"> EV Charging</label>
+<label><input type="checkbox" name="amenities" value="Other"> Other</label>
+</div></div>
+</div></section>
+<section class="section"><h2>03 · Price & Selling Details</h2><div class="grid">
+<div class="field"><label>Expected Sale Price (₹)</label><input name="expected_price" type="number" min="0" step="1000" placeholder="e.g. 35000000"></div>
+<div class="field"><label>Minimum Negotiable Price (₹)</label><input name="minimum_price" type="number" min="0" step="1000"></div>
+<div class="field"><label>Other Charges</label><input name="other_charges" maxlength="300" placeholder="Maintenance, corpus, etc."></div>
+<div class="field"><label>Payment Terms</label><input name="property_payment_terms" maxlength="500"></div>
+<div class="field"><label>Selling Urgency</label><select name="property_selling_urgency"><option value="">Select</option><option>Immediate</option><option>Within 15 days</option><option>Within 1 month</option><option>Within 3 months</option><option>Flexible</option></select></div>
+<div class="field"><label>Reason for Selling</label><input name="property_selling_reason" maxlength="500"></div>
+<div class="field"><label>Site Visit Availability</label><input name="site_visit_availability" maxlength="180" placeholder="Days / timings"></div>
+<div class="field"><label>Commission Terms</label><input name="property_commission_terms" maxlength="300"></div>
+<div class="field"><label>Owner Selling Urgency (optional)</label><select name="selling_urgency"><option value="">Select</option><option>Immediate</option><option>Within 15 days</option><option>Within 1 month</option><option>Within 3 months</option><option>Flexible</option></select></div>
+<div class="field"><label>Minimum Expected Price (optional)</label><input name="minimum_expected_price" type="number" min="0" step="1000"></div>
+</div></section>
+<section class="section"><h2>04 · Legal & Documents</h2><div class="grid">
+<div class="field"><label>Permissions / Approvals</label><input name="permissions_status" maxlength="120" placeholder="GHMC / HMDA / Gram Panchayat etc."></div>
+<div class="field"><label>Occupancy Certificate</label><select name="occupancy_certificate"><option value="">Not specified</option><option>Obtained</option><option>Applied</option><option>Not Available</option><option>Not Applicable</option></select></div>
+<div class="field"><label>RERA Status / Number</label><input name="rera_status" maxlength="100"></div>
+<div class="field"><label>LRS / BRS Status</label><input name="lrs_brs_status" maxlength="100"></div>
+<div class="field"><label>Property Tax Status</label><input name="property_tax_status" maxlength="100"></div>
+<div class="field"><label>Any Legal Disputes?</label><select name="legal_disputes"><option value="">Not specified</option><option>No</option><option>Yes — details in notes</option><option>Under clarification</option></select></div>
+<div class="field"><label>Sale Deed / Document Link</label><input name="sale_deed_link" type="url" placeholder="Private Drive link"></div>
+<div class="field"><label>Link Documents / Approvals Link</label><input name="link_documents" type="url" placeholder="Private Drive link"></div>
+<div class="field"><label>Property Tax Receipt Link</label><input name="tax_receipt_link" type="url"></div>
+<div class="field"><label>Other Document Link</label><input name="other_document_link" type="url"></div>
+</div></section>
+<section class="section"><h2>05 · Photos, Videos & References</h2><div class="grid">
+<div class="field full"><label>Property Photos / Google Drive Folder Link</label><input name="photos_link" type="url" placeholder="Paste a view-only Google Drive link"><div class="hint">Please share a view-only link. Do not upload original identity documents here.</div></div>
+<div class="field"><label>YouTube Video Link</label><input name="youtube_video_url" type="url"></div>
+<div class="field"><label>Instagram Video / Reel Link</label><input name="instagram_video_url" type="url"></div>
+<div class="field"><label>Reference Name</label><input name="reference_name" maxlength="140"></div>
+<div class="field"><label>Reference Phone</label><input name="reference_phone" type="tel" maxlength="30"></div>
+<div class="field"><label>Source Listing ID</label><input name="source_listing_id" maxlength="120"></div>
+<div class="field"><label>Source Listing URL</label><input name="source_listing_url" type="url"></div>
+<div class="field full"><label>Additional Property Notes</label><textarea name="property_notes" maxlength="2000" placeholder="Any other important details, permissions, amenities, etc."></textarea></div>
+<div class="field full"><label>Owner Notes (optional)</label><textarea name="owner_notes" maxlength="2000"></textarea></div>
+</div></section>
+<button class="submit" id="submitBtn" type="submit">SUBMIT PROPERTY DETAILS</button>
+<p class="privacy">Your contact details and property information are shared privately with RJ Properties for review. Submission does not automatically publish your property. Our team will verify details before any public listing.</p>
+</form></main>
+<footer>© 2026 RJ Properties · Find Your Dream House · Hyderabad</footer>
+<script>
+const form=document.getElementById("ownerForm"),btn=document.getElementById("submitBtn"),ok=document.getElementById("success"),bad=document.getElementById("error");
+form.addEventListener("submit",async e=>{
+ e.preventDefault();ok.style.display="none";bad.style.display="none";
+ if(!form.reportValidity())return;
+ btn.disabled=true;btn.textContent="SUBMITTING…";
+ try{
+  const payload=Object.fromEntries(new FormData(form).entries());
+  payload.amenities=Array.from(form.querySelectorAll('input[name="amenities"]:checked')).map(x=>x.value);
+  const response=await fetch("https://bgmlgmdhypmfabyluqvv.supabase.co/functions/v1/owner-property-submit",{
+   method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_oy6A_pRkScEU94X33EzJFA_es-_b1Dg"},body:JSON.stringify(payload)
+  });
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||"Could not submit. Please try again.");
+  ok.textContent="Thank you! Your property details have been received. Reference: "+result.reference+". RJ Properties will verify and contact you.";
+  ok.style.display="block";form.reset();ok.scrollIntoView({behavior:"smooth",block:"center"});
+ }catch(err){bad.textContent=err.message||"Submission failed. Please WhatsApp RJ Properties.";bad.style.display="block";bad.scrollIntoView({behavior:"smooth",block:"center"});}
+ finally{btn.disabled=false;btn.textContent="SUBMIT PROPERTY DETAILS";}
+});
+</script>
+</body></html>
